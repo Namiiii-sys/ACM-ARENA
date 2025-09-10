@@ -1,10 +1,9 @@
-"use client"
 import { useState, useEffect } from 'react'
-import { Card } from '../../../components/ui/card'
-import { Button } from '../../../components/ui/button'
-import { Input } from '../../../components/ui/input'
+import { Card } from '../ui/card'
+import { Button } from '../ui/button'
+import { Input } from '../ui/input'
 import { Code, Clock, Shuffle, CheckCircle, XCircle } from 'lucide-react'
-import { Badge } from '../../../components/ui/badge'
+import { Badge } from '../ui/badge'
 
 interface CodeTerm {
   id: number
@@ -22,7 +21,7 @@ interface CodeBreakerProps {
   timeRemaining: number
 }
 
-export function CodeBreaker({ onScoreUpdate, isGameActive, timeRemaining }: CodeBreakerProps) {
+export default function CodeBreaker({ onScoreUpdate, isGameActive, timeRemaining }: CodeBreakerProps) {
   const [currentTerm, setCurrentTerm] = useState<CodeTerm | null>(null)
   const [userAnswer, setUserAnswer] = useState('')
   const [score, setScore] = useState(0)
@@ -424,17 +423,5 @@ export function CodeBreaker({ onScoreUpdate, isGameActive, timeRemaining }: Code
         </div>
       </div>
     </Card>
-  )
-}
-
-// keep everything above as it is...
-
-export default function CodeBreakerPage() {
-  return (
-    <CodeBreaker
-      onScoreUpdate={() => {}}
-      isGameActive={true}
-      timeRemaining={300}
-    />
   )
 }

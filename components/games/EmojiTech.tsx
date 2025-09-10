@@ -1,10 +1,9 @@
-"use client"
 import { useState, useEffect } from 'react'
-import { Card } from '../../../components/ui/card'
-import { Button } from '../../../components/ui/button'
-import { Input } from '../../../components/ui/input'
+import { Card } from '../ui/card'
+import { Button } from '../ui/button'
+import { Input } from '../ui/input'
 import { Smile, Clock, Zap, CheckCircle, XCircle } from 'lucide-react'
-import { Badge } from '../../../components/ui/badge'
+import { Badge } from '../ui/badge'
 
 interface EmojiChallenge {
   id: number
@@ -21,7 +20,7 @@ interface EmojiTechProps {
   timeRemaining: number
 }
 
-export function EmojiTech({ onScoreUpdate, isGameActive, timeRemaining }: EmojiTechProps) {
+export default function EmojiTech({ onScoreUpdate, isGameActive, timeRemaining }: EmojiTechProps) {
   const [currentChallenge, setCurrentChallenge] = useState<EmojiChallenge | null>(null)
   const [userAnswer, setUserAnswer] = useState('')
   const [score, setScore] = useState(0)
@@ -132,40 +131,31 @@ export function EmojiTech({ onScoreUpdate, isGameActive, timeRemaining }: EmojiT
     }
   }
 
-const checkAnswer = () => {
-  if (!currentChallenge) return;
+  const checkAnswer = () => {
+    if (!currentChallenge) return
 
-  const isCorrect =
-    userAnswer.toLowerCase().trim() === currentChallenge.answer.toLowerCase();
-
-  if (isCorrect) {
-    setFeedback("correct");
-    const bonusPoints = streak >= 3 ? Math.floor(currentChallenge.points * 0.5) : 0;
-    const totalPoints = currentChallenge.points + bonusPoints;
-
-    setScore((prev) => {
-      const newScore = prev + totalPoints;
-      onScoreUpdate(newScore); // ✅ ab hamesha latest score milega
-      return newScore;
-    });
-
-    setStreak((prev) => prev + 1);
-    setCompletedChallenges((prev) => [...prev, currentChallenge.id]);
-
-    setTimeout(() => {
-      loadNextChallenge();
-    }, 2000);
-  } else {
-    setFeedback("incorrect");
-    setStreak(0);
-
-    setTimeout(() => {
-      setFeedback(null);
-      loadNextChallenge(); // ❌ galat hone ke baad bhi agla challenge load hoga
-    }, 2000);
+    const isCorrect = userAnswer.toLowerCase().trim() === currentChallenge.answer.toLowerCase()
+    
+    if (isCorrect) {
+      setFeedback('correct')
+      const bonusPoints = streak >= 3 ? Math.floor(currentChallenge.points * 0.5) : 0
+      const totalPoints = currentChallenge.points + bonusPoints
+      setScore(prev => prev + totalPoints)
+      setStreak(prev => prev + 1)
+      setCompletedChallenges(prev => [...prev, currentChallenge.id])
+      onScoreUpdate(score + totalPoints)
+      
+      setTimeout(() => {
+        loadNextChallenge()
+      }, 2000)
+    } else {
+      setFeedback('incorrect')
+      setStreak(0)
+      setTimeout(() => {
+        setFeedback(null)
+      }, 2000)
+    }
   }
-};
-
 
   const getDifficultyColor = (difficulty: string) => {
     switch (difficulty) {
@@ -317,14 +307,4 @@ const checkAnswer = () => {
       )}
     </Card>
   )
-}
-
-export default function EmojiTechPage() {
-  return (
-    <EmojiTech
-      onScoreUpdate={() => {}}
-      isGameActive={true}
-      timeRemaining={300}
-    />
-  );
 }
